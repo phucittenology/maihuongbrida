@@ -1,26 +1,318 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-wine: #5b1024;
+  --color-wine-deep: #280610;
+  --color-gold: #c9a063;
+  --color-gold-light: #e7cfa3;
+  --color-cream: #faf6f0;
+  --color-blush: #f2eae0;
+  --color-ink: #221417;
+  --color-muted: #655055;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    padding: 0.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.28s ease;
+  }
+
+  .btn-wine:hover,
+  .btn-gold:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-wine {
+    background: var(--color-wine);
+    color: white;
+  }
+
+  .btn-wine:hover {
+    background: var(--color-wine-deep);
+  }
+
+  .btn-gold {
+    background: var(--color-gold-light);
+    color: var(--color-wine-deep);
+  }
+
+  .btn-gold:hover {
+    background: white;
+  }
+
+  .btn-line {
+    border-color: currentColor;
+    color: var(--color-wine);
+  }
+
+  .btn-line:hover {
+    background: var(--color-wine);
+    color: white;
+  }
+
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .rise {
+    animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Khung vòm mở dần từ dưới lên khi vào trang. */
+  .arch-in {
+    animation: arch-in 1.3s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Hoa lấp vừa đúng khoảng trống giữa mép màn hình và nội dung. */
+  .floral-sides {
+    display: none;
+  }
+
+  @media (min-width: 1400px) {
+    .floral-sides {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+  }
+
+  .floral-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(calc((100% - 1180px) / 2 - 16px), 340px);
+  }
+
+  .floral-right {
+    right: 0;
+    left: auto;
+    transform: scaleX(-1);
+  }
+
+  .floral-sway {
+    transform-origin: 0 85%;
+    animation: floral-sway 9s ease-in-out infinite alternate;
+  }
+
+  .falling-petal {
+    position: absolute;
+    top: 0;
+    width: 18px;
+    opacity: 0;
+    animation: petal-fall 20s linear infinite;
+  }
+
+  .gold-frame {
+    background: linear-gradient(
+      145deg,
+      #fbeecb 0%,
+      #c9a063 28%,
+      #8d6530 48%,
+      #f3dca8 66%,
+      #b98b49 100%
+    );
+  }
+
+  /* Quầng sáng ấm tách khung ảnh khỏi nền đỏ rượu. */
+  .hero-glow {
+    position: absolute;
+    inset: -32% -50%;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      rgb(243 205 140 / 0.7),
+      rgb(201 160 99 / 0.32) 55%,
+      transparent
+    );
+    animation: hero-glow 6s ease-in-out infinite alternate;
+  }
+
+  .hero-zoom {
+    animation: hero-zoom 14s ease-in-out infinite alternate;
+  }
+
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite alternate;
+  }
+
+  /* Vệt sáng lướt qua ảnh, nghỉ vài giây giữa hai lần. */
+  .hero-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 38%,
+      rgb(255 248 230 / 0.45) 50%,
+      transparent 62%
+    );
+    transform: translateX(-100%);
+    animation: hero-shine 7s 1.5s ease-in-out infinite;
+  }
+
+  .fade-in {
+    animation: fade-in 0.6s ease both;
+  }
+
+  .sticky-bar {
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s;
+  }
+
+  .sticky-bar.visible-bar {
+    transform: none;
+    visibility: visible;
+  }
+
+  /* Khi trình duyệt tắt JavaScript, nội dung vẫn hiện bình thường. */
+  @media (scripting: enabled) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes arch-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes floral-sway {
+  from {
+    transform: rotate(-1deg);
+  }
+
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  10%,
+  80% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate(45px, 450px) rotate(200deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-15px, 900px) rotate(400deg);
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.7;
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-float {
+  from {
+    transform: translateY(5px) rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+}
+
+@keyframes hero-shine {
+  30%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }

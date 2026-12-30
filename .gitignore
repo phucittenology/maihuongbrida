@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Tin nhắn riêng của khách, không đưa lên repo công khai
+/public/images/feedback-makeup/
