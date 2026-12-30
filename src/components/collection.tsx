@@ -51,43 +51,49 @@ export function Collection() {
         {visible.map((item, index) => (
           <li key={item.name} className="flex">
             <Reveal delay={index % 3} className="flex w-full">
-              <article className="group flex w-full flex-col border border-wine/15 bg-white transition duration-350 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(40,6,16,0.12)]">
-                <button
-                  type="button"
-                  onClick={() => open(item)}
-                  aria-label={`Xem ảnh ${item.name}`}
-                  className="relative block aspect-4/5 cursor-pointer overflow-hidden bg-blush"
-                >
-                  <Image
-                    src={item.images[0]}
-                    alt={item.name}
-                    fill
-                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                  />
-                  <span className="absolute bottom-4 left-4 bg-wine-deep px-3 py-2 text-[11px] font-semibold uppercase tracking-widest text-gold-light">
-                    {item.tag}
-                  </span>
-                  {item.images.length > 1 && (
-                    <span className="absolute right-4 top-4 bg-white/90 px-2.5 py-1 text-xs text-ink">
-                      {item.images.length} ảnh
+              <article className="product-card group gold-frame flex w-full p-0.5">
+                <div className="relative flex w-full flex-col overflow-hidden bg-linear-to-b from-white via-[#fffaf2] to-[#f5e8d4] px-4 pb-6 pt-4 text-center text-ink">
+                  <button
+                    type="button"
+                    onClick={() => open(item)}
+                    aria-label={`Xem ảnh ${item.name}`}
+                    className="gold-frame relative block cursor-pointer p-1 shadow-[0_14px_28px_rgba(90,60,20,0.28)]"
+                  >
+                    <span className="card-shine relative block aspect-4/5 overflow-hidden border-[5px] border-cream bg-cream">
+                      <Image
+                        src={item.images[0]}
+                        alt={item.name}
+                        fill
+                        sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-top transition-transform duration-1000 group-hover:scale-106"
+                      />
                     </span>
-                  )}
-                </button>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-serif text-2xl font-semibold text-wine-deep">
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 whitespace-nowrap gold-label px-4 py-2 text-[11px] font-semibold uppercase tracking-widest text-wine-deep shadow-[0_4px_12px_rgba(90,60,20,0.3)]">
+                      {item.tag}
+                    </span>
+                  </button>
+                  <h3 className="mt-9 font-serif text-[1.7rem] font-semibold leading-tight text-wine-deep">
                     {item.name}
                   </h3>
-                  <p className="mb-5 mt-2 text-sm leading-6 text-ink/75">
+                  <p className="mx-auto mb-5 mt-2.5 max-w-xs text-sm leading-6 text-muted">
                     {item.description}
                   </p>
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-gold/30 pt-4">
-                    <span className="text-xs font-semibold text-wine">
-                      {item.note}
-                    </span>
+                  <p className="mb-5 mt-auto flex items-center justify-center gap-3 text-xs font-semibold text-[#7d5a24] before:h-px before:flex-1 before:bg-linear-to-r before:from-transparent before:to-gold/70 after:h-px after:flex-1 after:bg-linear-to-l after:from-transparent after:to-gold/70">
+                    {item.note}
+                  </p>
+                  <div className="flex justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => open(item)}
+                      className="btn min-h-11 flex-1 border-gold px-3 text-[#6b4a1a] hover:bg-gold/20"
+                    >
+                      {item.images.length > 1
+                        ? `Xem ${item.images.length} ảnh`
+                        : "Xem ảnh"}
+                    </button>
                     <BookLink
                       interest={`${item.name} (${item.note})`}
-                      className="btn btn-line min-h-11 shrink-0 px-4"
+                      className="btn gold-label min-h-11 flex-1 text-wine-deep hover:brightness-108 px-3"
                     >
                       {item.action}
                     </BookLink>

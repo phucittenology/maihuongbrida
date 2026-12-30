@@ -24,7 +24,8 @@ export function Reveal({
         element.classList.add("in-view");
         observer.disconnect();
       },
-      { threshold: 0.1 },
+      // Tính cả phần đã cuộn qua, để cuộn nhanh không bỏ sót nội dung.
+      { threshold: 0.1, rootMargin: "100000px 0px 0px 0px" },
     );
     observer.observe(element);
     return () => observer.disconnect();

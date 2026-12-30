@@ -157,6 +157,44 @@
     );
   }
 
+  /* Bản vàng sáng hơn cho nền có chữ. */
+  .gold-label {
+    background: linear-gradient(120deg, #e9cf98 0%, #fbf0d2 45%, #dcb876 100%);
+  }
+
+  .product-card {
+    box-shadow: 0 12px 30px rgb(90 60 20 / 0.16);
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 26px 50px rgb(90 60 20 / 0.28),
+      0 0 34px rgb(201 160 99 / 0.45);
+  }
+
+  /* Vệt sáng lướt qua ảnh khi rê chuột. */
+  .card-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 38%,
+      rgb(255 248 230 / 0.4) 50%,
+      transparent 62%
+    );
+    transform: translateX(-100%);
+  }
+
+  .product-card:hover .card-shine::after {
+    transform: translateX(100%);
+    transition: transform 1.1s ease;
+  }
+
   /* Quầng sáng ấm tách khung ảnh khỏi nền đỏ rượu. */
   .hero-glow {
     position: absolute;
