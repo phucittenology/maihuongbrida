@@ -115,15 +115,16 @@ export const products: Product[] = [
     ].map((id) => `${dress}/C1B104349KP/${id}.png`),
   },
   {
-    name: "Áo Dài Đỏ Cặp Đôi",
+    name: "Áo Dài Đỏ Đính Kết",
     category: "ao-dai",
-    tag: "Áo dài cặp đôi",
+    tag: "Áo dài cưới",
     description:
-      "Cặp áo dài đỏ thêu họa tiết cho cô dâu và chú rể trong ngày lễ gia tiên.",
-    note: "Cô dâu & chú rể",
+      "Áo dài đỏ đính kết họa tiết trái tim, phối mấn đỏ cho cô dâu trong lễ gia tiên.",
+    note: "Có mẫu cặp đôi",
     action: "Đặt thử",
     images: [
-      "/images/web/ao-dai-do.jpg",
+      "/images/web/ao-dai-co-dau.jpg",
+      "/images/web/ao-dai-co-dau-dai.jpg",
       "/images/dich-vu-chup-anh/concept-ao-dai-do/1164630823227942.png",
     ],
   },
