@@ -21,7 +21,7 @@ import {
 const container = "mx-auto w-full max-w-[1228px] px-6";
 
 const mobileNav =
-  "flex justify-between gap-4 overflow-x-auto border-t border-gold/20 px-6 lg:hidden";
+  "no-scrollbar flex justify-between gap-3 overflow-x-auto border-t border-gold/20 px-6 max-[400px]:px-5 max-[340px]:gap-2 max-[340px]:px-4 lg:hidden";
 
 function NavLinks({ label, className }: { label: string; className: string }) {
   return (
@@ -30,7 +30,7 @@ function NavLinks({ label, className }: { label: string; className: string }) {
         <a
           key={item.href}
           href={item.href}
-          className="whitespace-nowrap py-3 text-sm transition-colors hover:text-gold-light lg:text-[13px] lg:uppercase lg:tracking-widest"
+          className="whitespace-nowrap py-3 text-sm max-[400px]:text-[13px] max-[340px]:text-xs transition-colors hover:text-gold-light lg:text-[13px] lg:uppercase lg:tracking-widest"
         >
           {item.label}
         </a>
@@ -145,7 +145,7 @@ export default function Home() {
             MAI HƯƠNG
           </a>
           <NavLinks label="Menu khi cuộn" className="hidden gap-7 lg:flex" />
-          <a href="#form-dat-lich" className="btn btn-gold min-h-11 px-4">
+          <a href="#form-dat-lich" className="btn btn-gold min-h-11 whitespace-nowrap px-4">
             Đặt lịch thử váy
           </a>
         </div>
@@ -161,7 +161,7 @@ export default function Home() {
             <div
               className={`${container} flex items-center justify-between gap-6 py-4 md:py-5`}
             >
-              <a href="#" className="leading-tight">
+              <a href="#" className="whitespace-nowrap leading-tight">
                 <span className="block text-lg font-semibold tracking-wider">
                   MAI HƯƠNG
                 </span>
@@ -172,7 +172,7 @@ export default function Home() {
               <NavLinks label="Menu chính" className="hidden gap-7 lg:flex" />
               <a
                 href="#form-dat-lich"
-                className="btn btn-gold min-h-11 px-4 sm:px-5"
+                className="btn btn-gold min-h-11 whitespace-nowrap px-4 max-[340px]:px-2.5 max-[340px]:text-[10px] sm:px-5"
               >
                 Đặt lịch thử váy
               </a>

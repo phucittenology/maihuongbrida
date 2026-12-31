@@ -248,7 +248,7 @@
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, min(11.5vw, 10.5svh), 6.5rem);
+    font-size: clamp(2.1rem, min(10.9vw, 10.5svh), 6.5rem);
     line-height: 1.08;
     text-shadow: 0 2px 28px rgb(40 6 16 / 0.65);
   }
@@ -294,6 +294,16 @@
   }
 
   /* Lookbook: mặc định vuốt ngang, [data-pinned] là bản ghim trên máy tính. */
+  .no-scrollbar,
+  .lookbook-track {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar,
+  .lookbook-track::-webkit-scrollbar {
+    display: none;
+  }
+
   .lookbook-track {
     display: flex;
     overflow-x: auto;
@@ -330,6 +340,10 @@
   .look-body .btn {
     margin-top: auto;
     translate: 0 0.75rem;
+  }
+
+  .look-detail {
+    position: relative;
   }
 
   .look-detail,
@@ -376,7 +390,6 @@
     }
 
     .look-detail {
-      position: relative;
       display: block;
       flex: none;
       width: 22svh;
