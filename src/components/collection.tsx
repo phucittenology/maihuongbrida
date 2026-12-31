@@ -11,6 +11,11 @@ import {
 import { BookLink } from "./booking";
 import { Reveal } from "./motion";
 
+/** Ảnh thứ hai hiện khi rê chuột, bỏ qua ảnh ghép nhiều khung. */
+function hoverPhoto(item: Product) {
+  return item.images.slice(1).find((src) => !src.includes("/concept-"));
+}
+
 export function Collection() {
   const [category, setCategory] = useState<CategoryId>("all");
   const [selected, setSelected] = useState<Product>(products[0]);
@@ -67,6 +72,15 @@ export function Collection() {
                         sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
                         className="object-cover object-top transition-transform duration-1000 group-hover:scale-106"
                       />
+                      {hoverPhoto(item) && (
+                        <Image
+                          src={hoverPhoto(item)!}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover object-top opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                        />
+                      )}
                     </span>
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 whitespace-nowrap gold-label px-4 py-2 text-[11px] font-semibold uppercase tracking-widest text-wine-deep shadow-[0_4px_12px_rgba(90,60,20,0.3)]">
                       {item.tag}

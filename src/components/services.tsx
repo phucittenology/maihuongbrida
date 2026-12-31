@@ -18,8 +18,8 @@ export function Services() {
 
   return (
     <div className="grid items-start gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
-      <Reveal className="border border-gold/35 bg-white p-3 md:sticky md:top-22">
-        <div className="relative aspect-4/5 overflow-hidden">
+      <Reveal className="gold-frame rounded-t-full p-1.5 md:sticky md:top-22">
+        <div className="relative aspect-4/5 overflow-hidden rounded-t-full">
           <Image
             key={current.image}
             src={current.image}

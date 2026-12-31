@@ -34,10 +34,11 @@ const dress = "/images/vay-cuoi";
 export const heroImages = {
   backdrop: "/images/web/showroom.jpg",
   couple: `${album}/1164632323227792.png`,
-  dress: `${dress}/C1B104349KP/1166248189732872.png`,
+  left: `${dress}/C1B104349KP/1166248189732872.png`,
+  right: `${dress}/KN007/1168147166209641.png`,
 };
 
-/** Ảnh đầu tiên hiển thị lớn, bốn ảnh sau hiển thị nhỏ. */
+/** Tám ảnh, xếp lần lượt vào bốn cột. */
 export const gallery = [
   {
     src: `${album}/1164632609894430.png`,
@@ -52,12 +53,24 @@ export const gallery = [
     alt: "Cô dâu tựa ghế trong váy cưới voan nhiều tầng",
   },
   {
-    src: `${album}/1164632306561127.png`,
-    alt: "Cô dâu ngồi trên ghế, chú rể ngồi trên sàn studio",
-  },
-  {
     src: "/images/web/studio-khieu-vu.jpg",
     alt: "Cô dâu và chú rể nhìn nhau dưới ánh nắng studio",
+  },
+  {
+    src: "/images/web/studio-toi-gian.jpg",
+    alt: "Chú rể tạo hình trái tim bên cô dâu cầm hoa",
+  },
+  {
+    src: `${album}/1164632403227784.png`,
+    alt: "Chú rể mang giày cho cô dâu",
+  },
+  {
+    src: `${album}/1164632519894439.png`,
+    alt: "Chú rể cầm hoa đứng bên cô dâu",
+  },
+  {
+    src: `${album}/1164632306561127.png`,
+    alt: "Cô dâu ngồi trên ghế, chú rể ngồi trên sàn studio",
   },
 ];
 
@@ -212,6 +225,50 @@ export const products: Product[] = [
     images: ["/images/web/vest-trang.jpg", `${studio}/1165320156492342.png`],
   },
 ];
+
+/** Các mẫu trong phần lướt ngang. `tone` là màu nền lấy theo ảnh. */
+export const looks = [
+  {
+    name: "Satin & Đính Kết Ánh Kim",
+    cover: `${dress}/C1B104349KP/1166248189732872.png`,
+    detail: `${dress}/C1B104349KP/1166248359732855.png`,
+    tone: "#33262a",
+    light: false,
+  },
+  {
+    name: "Minimalist Satin Trễ Vai",
+    cover: `${dress}/KN007/1168147139542977.png`,
+    detail: `${dress}/KN007/1168147182876306.png`,
+    tone: "#d9b7a0",
+    light: true,
+  },
+  {
+    name: "Áo Dài Đỏ Đính Kết",
+    cover: "/images/web/ao-dai-co-dau-dai.jpg",
+    detail: "/images/web/makeup-co-dau.jpg",
+    position: "50% 40%",
+    tone: "#7d0f24",
+    light: false,
+  },
+  {
+    name: "Công Nương Ren Hoa",
+    cover: `${dress}/DT073/1168139659543725.png`,
+    detail: `${dress}/DT073/1168139716210386.png`,
+    tone: "#33231c",
+    light: false,
+  },
+  {
+    name: "Satin Nhún Bồng Hiện Đại",
+    cover: `${dress}/FQ115/1164137363277288.png`,
+    detail: `${dress}/FQ115/1164137396610618.png`,
+    tone: "#e9e2d3",
+    light: true,
+  },
+].map(({ name, ...look }) => {
+  const product = products.find((item) => item.name === name);
+  if (!product) throw new Error(`Không tìm thấy mẫu "${name}"`);
+  return { ...look, product };
+});
 
 export const services = [
   {

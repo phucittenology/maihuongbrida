@@ -264,3 +264,25 @@ export function FloralSides({ rows }: { rows: string[] }) {
     </div>
   );
 }
+
+/** Vài cánh hoa rơi trong phần đầu trang. */
+export function HeroPetals() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50">
+      {["12%", "31%", "67%", "88%"].map((left, index) => (
+        <svg
+          key={left}
+          viewBox="-36 -90 72 92"
+          className="falling-petal"
+          style={{
+            left,
+            animationDelay: `${-5 * index}s`,
+            animationDuration: `${17 + index * 3}s`,
+          }}
+        >
+          <path d={PETAL} fill="url(#petal-blush)" />
+        </svg>
+      ))}
+    </div>
+  );
+}

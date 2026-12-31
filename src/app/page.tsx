@@ -1,14 +1,16 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { Album } from "@/components/album";
 import { BookingForm, BookingProvider, BookLink } from "@/components/booking";
 import { Collection } from "@/components/collection";
-import { FloralDefs, FloralSides } from "@/components/floral";
+import { FloralDefs, FloralSides, HeroPetals } from "@/components/floral";
+import { Lookbook } from "@/components/lookbook";
 import { Reveal, ScrollEffects } from "@/components/motion";
 import { Services } from "@/components/services";
+import { ShowroomDoor } from "@/components/showroom-door";
 import {
   business,
   defaultInterest,
-  gallery,
   heroImages,
   marquee,
   navigation,
@@ -52,12 +54,62 @@ function SectionHeading({
         <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-wine">
           {kicker}
         </p>
-        <h2 className="font-serif text-4xl font-semibold leading-tight text-wine-deep sm:text-[2.6rem]">
+        <h2 className="font-serif text-[2.6rem] font-medium leading-[1.1] text-wine-deep sm:text-6xl">
           {title}
         </h2>
       </div>
       <p className="text-[15px] leading-7 text-muted">{children}</p>
     </Reveal>
+  );
+}
+
+/** Từng từ của tiêu đề hiện lần lượt sau khi rèm mở. */
+const wordDelay = (index: number) => ({
+  animationDelay: `${(1.05 + index * 0.12).toFixed(2)}s`,
+});
+
+function HeroWords({ text, from }: { text: string; from: number }) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={word}>
+      {index > 0 && " "}
+      <span className="hero-word" style={wordDelay(from + index)}>
+        {word}
+      </span>
+    </Fragment>
+  ));
+}
+
+function HeroArch({
+  src,
+  alt = "",
+  className,
+}: {
+  src: string;
+  alt?: string;
+  className: string;
+}) {
+  const main = alt !== "";
+  return (
+    <div className={`hero-arch ${className}`}>
+      <span aria-hidden className="hero-halo" />
+      <div className="hero-frame gold-frame rounded-t-full p-1.5 lg:p-2">
+        <div className="hero-shine relative h-full overflow-hidden rounded-t-full bg-wine-deep">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            loading="eager"
+            fetchPriority={main ? "high" : "auto"}
+            sizes={
+              main
+                ? "(min-width: 1024px) 480px, 60vw"
+                : "(min-width: 1024px) 400px, 45vw"
+            }
+            className={`object-cover ${main ? "hero-zoom object-[50%_60%]" : "object-top"}`}
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -103,9 +155,9 @@ export default function Home() {
       <main>
         <section
           id="hero"
-          className="relative isolate flex flex-col overflow-hidden bg-wine-deep text-white lg:min-h-[min(88vh,780px)]"
+          className="relative isolate flex flex-col overflow-hidden hero-ground text-white"
         >
-          <header className="relative z-10 border-b border-gold-light/20">
+          <header className="relative z-30 border-b border-gold-light/20">
             <div
               className={`${container} flex items-center justify-between gap-6 py-4 md:py-5`}
             >
@@ -128,100 +180,57 @@ export default function Home() {
             <NavLinks label="Menu di động" className={mobileNav} />
           </header>
 
-          <div className="absolute inset-0 -z-10">
-            <div
-              id="hero-photo"
-              className="absolute -inset-y-[6%] inset-x-0 scale-106 will-change-transform"
-            >
-              <Image
-                src={heroImages.backdrop}
-                alt=""
-                fill
-                loading="eager"
-                sizes="100vw"
-                className="object-cover object-[30%_30%] lg:object-[50%_30%]"
+          <div aria-hidden className="curtain curtain-left" />
+          <div aria-hidden className="curtain curtain-right" />
+          <HeroPetals />
+
+          <div className="hero-stage">
+            <div id="hero-photo" className="hero-arches">
+              <div aria-hidden className="hero-glow" />
+              <HeroArch
+                src={heroImages.left}
+                className="hero-arch-side hero-arch-left"
+              />
+              <HeroArch
+                src={heroImages.couple}
+                alt="Chú rể ôm cô dâu trong bộ ảnh cưới tại studio Mai Hương"
+                className="hero-arch-main"
+              />
+              <HeroArch
+                src={heroImages.right}
+                className="hero-arch-side hero-arch-right"
               />
             </div>
-            <div className="absolute inset-0 bg-linear-to-b from-wine-deep/75 via-[#3e0a18]/50 to-wine-deep/90" />
-            <div className="absolute inset-0 bg-linear-to-r from-wine-deep/75 via-wine/35 to-wine/25" />
-          </div>
 
-          <div
-            className={`${container} my-auto grid items-center gap-14 py-12 md:grid-cols-[1.25fr_1fr] md:gap-10`}
-          >
-            <div className="flex flex-col items-start">
-              <p className="rise flex items-center gap-3 text-[11px] uppercase tracking-[0.1em] text-gold-light before:h-px before:w-8 before:bg-gold sm:text-xs sm:tracking-[0.2em]">
-                KDC Hàng Bàng · Ninh Kiều, Cần Thơ
-              </p>
-              <div className="rise mt-5">
-                <h1
-                  id="hero-title"
-                  className="whitespace-nowrap font-serif text-[2.6rem] font-semibold leading-[1.06] sm:text-6xl md:text-5xl lg:text-6xl xl:text-[4.25rem]"
-                >
-                  Vẻ đẹp <em className="text-gold-light">kiêu sa</em>
-                  <br />
-                  cho ngày trọng đại
-                </h1>
-              </div>
-              <p className="rise mt-6 max-w-md leading-7 text-cream/90 [animation-delay:0.1s]">
+            <div className="hero-copy">
+              <h1 className="hero-title font-serif font-medium">
+                <HeroWords text="Vẻ đẹp" from={0} />{" "}
+                <em className="hero-word hero-gold" style={wordDelay(2)}>
+                  kiêu sa
+                </em>{" "}
+                <br className="lg:hidden" />
+                <HeroWords text="cho ngày trọng đại" from={3} />
+              </h1>
+              <p className="rise mx-auto mt-3 max-w-[38rem] text-balance leading-7 xl:max-w-none text-cream/90 [animation-delay:1.9s]">
                 MAI HƯƠNG Bridal cho thuê váy cưới, áo dài cưới, veston chú rể,
-                trang điểm cô dâu và chụp quay trọn gói.
+                trang điểm cô dâu và chụp quay trọn gói tại Ninh Kiều, Cần Thơ.
               </p>
-              <div className="rise mt-8 flex flex-wrap gap-3.5 [animation-delay:0.2s]">
+              <div className="rise mt-6 flex flex-wrap justify-center gap-3.5 [animation-delay:2.05s]">
                 <BookLink interest={defaultInterest} className="btn btn-gold">
                   Đặt lịch & tư vấn
                 </BookLink>
                 <a
-                  href="#bo-suu-tap"
+                  href="#lookbook"
                   className="btn border-gold-light/60 text-cream hover:bg-cream hover:text-wine"
                 >
                   Xem bộ sưu tập
                 </a>
               </div>
             </div>
-
-            <div className="relative isolate mx-auto w-[min(19rem,76vw)] md:mr-2 md:w-[min(100%,20rem)] lg:mr-6 lg:w-[23rem] xl:w-[26rem]">
-              <div aria-hidden className="hero-glow" />
-              <div className="rise absolute -inset-4 rounded-t-full border border-gold-light/80">
-                <span
-                  aria-hidden
-                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 text-2xl leading-none text-gold-light"
-                >
-                  ✦
-                </span>
-              </div>
-              <div className="rounded-t-full shadow-[0_30px_70px_rgba(15,1,5,0.7)]">
-                <div className="arch-in gold-frame rounded-t-full p-1.5">
-                  <div className="hero-shine relative aspect-[3/4.1] overflow-hidden rounded-t-full">
-                    <Image
-                      src={heroImages.couple}
-                      alt="Chú rể ôm cô dâu trong bộ ảnh cưới tại studio Mai Hương"
-                      fill
-                      loading="eager"
-                      fetchPriority="high"
-                      sizes="(min-width: 1024px) 440px, 340px"
-                      className="hero-zoom object-cover object-[50%_85%]"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="rise absolute -bottom-8 -left-8 w-[44%] [animation-delay:0.45s] lg:-left-20">
-                <div className="hero-float gold-frame p-1 shadow-[0_22px_45px_rgba(15,1,5,0.65)]">
-                  <div className="relative aspect-3/4 border-4 border-cream bg-cream">
-                    <Image
-                      src={heroImages.dress}
-                      alt="Cô dâu trong váy cưới satin đính kết"
-                      fill
-                      loading="eager"
-                      sizes="200px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
+
+        <Lookbook />
 
         <section
           id="bo-suu-tap"
@@ -259,8 +268,8 @@ export default function Home() {
 
         <section id="album" className="bg-wine-deep py-20 text-cream">
           <div className={container}>
-            <Reveal className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-              <h2 className="max-w-2xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+            <Reveal className="mb-4 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+              <h2 className="max-w-3xl font-serif text-[2.6rem] font-medium leading-[1.1] sm:text-6xl">
                 Những khung hình{" "}
                 <em className="text-gold-light">chụp tại studio</em>
               </h2>
@@ -271,29 +280,7 @@ export default function Home() {
                 Tư vấn chụp ảnh cưới
               </BookLink>
             </Reveal>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {gallery.map((photo, index) => (
-                <Reveal
-                  key={photo.src}
-                  delay={index % 3}
-                  className={index === 0 ? "col-span-2 row-span-2" : ""}
-                >
-                  <div className="group relative aspect-2/3 h-full w-full overflow-hidden">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes={
-                        index === 0
-                          ? "(min-width: 1024px) 600px, 100vw"
-                          : "(min-width: 1024px) 290px, 50vw"
-                      }
-                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                    />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Album />
           </div>
         </section>
 
@@ -363,6 +350,8 @@ export default function Home() {
           </div>
         </section>
 
+        <ShowroomDoor />
+
         <section
           id="dat-lich"
           className="bg-linear-135 from-wine-deep to-[#520e20] py-20 text-cream"
@@ -374,7 +363,7 @@ export default function Home() {
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
                 Đặt lịch hẹn riêng
               </p>
-              <h2 className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+              <h2 className="font-serif text-[2.6rem] font-medium leading-[1.1] sm:text-5xl">
                 Mời hai bạn ghé showroom{" "}
                 <em className="text-gold-light">thử váy & tư vấn</em>
               </h2>
